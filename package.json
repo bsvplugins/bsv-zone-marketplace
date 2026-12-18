@@ -1,0 +1,27 @@
+{
+  "name": "bsv-zone-marketplace-kit",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Run your own marketplace on the shared BSV Zone catalogue",
+  "license": "AGPL-3.0-only",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @bsvzone/shared",
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "build": "npm run build:shared && npm run build -w @bsvzone/web",
+    "dev": "npm run build:shared && npm run dev -w @bsvzone/web",
+    "start": "npm run start -w @bsvzone/web",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present"
+  },
+  "overrides": {
+    "engine.io-client": {
+      "ws": "^8.23.1"
+    }
+  }
+}

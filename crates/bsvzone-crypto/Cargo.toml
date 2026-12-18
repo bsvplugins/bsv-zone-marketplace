@@ -1,0 +1,29 @@
+[package]
+name = "bsvzone-crypto"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Streaming SHA-256 and AES-256-GCM for BSV Zone uploads, compiled to WebAssembly for the browser."
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+aes = "0.9"
+ghash = "0.6"
+sha2 = "0.11"
+
+[dev-dependencies]
+aes-gcm = "0.11"
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
